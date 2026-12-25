@@ -10,6 +10,16 @@ const adminRoutes = require("./routes/adminRoutes");
 const fs = require("fs");
 
 dotenv.config();
+const missingConfig = ["MONGO_URI", "JWT_SECRET"].filter(
+  (key) => !process.env[key]
+);
+if (missingConfig.length) {
+  console.error(
+    `Missing required backend environment variables: ${missingConfig.join(", ")}`
+  );
+  process.exit(1);
+}
+
 connectDB();
 
 const app = express();

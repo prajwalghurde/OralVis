@@ -3,6 +3,11 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const router = express.Router();
 
+const findUserByEmail = (email) => {
+  const escapedEmail = email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return User.findOne({ email: new RegExp(`^${escapedEmail}$`, "i") });
+};
+
 // Generate JWT
 const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: "7d" });
@@ -10,17 +15,32 @@ const generateToken = (id, role) => {
 
 // Register
 router.post("/register", async (req, res) => {
-  const { name, email, phone, password, role } = req.body; // ✅ Include phone
+  const { name, email, phone, password } = req.body;
+  const normalizedName = typeof name === "string" ? name.trim() : "";
+  const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+  if (!normalizedName || !normalizedEmail || typeof password !== "string" || !password) {
+    return res.status(400).json({ message: "Name, email, and password are required" });
+  }
+  if (password.length < 8) {
+    return res.status(400).json({ message: "Password must be at least 8 characters" });
+  }
+
   try {
-    const userExists = await User.findOne({ email });
+    const userExists = await findUserByEmail(normalizedEmail);
     if (userExists) return res.status(400).json({ message: "User already exists" });
 
-    const user = await User.create({ name, email, phone, password, role }); // ✅ Include phone
+    const user = await User.create({
+      name: normalizedName,
+      email: normalizedEmail,
+      phone,
+      password,
+      role: "patient",
+    });
     res.status(201).json({
       _id: user._id,
       name: user.name,
       email: user.email,
-      phone: user.phone, // ✅ Include phone in response
+      phone: user.phone,
       role: user.role,
       token: generateToken(user._id, user.role),
     });
@@ -33,7 +53,9 @@ router.post("/register", async (req, res) => {
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
   try {
-    const user = await User.findOne({ email });
+    const normalizedEmail =
+      typeof email === "string" ? email.trim().toLowerCase() : "";
+    const user = await findUserByEmail(normalizedEmail);
     if (user && (await user.matchPassword(password))) {
       res.json({
         _id: user._id,

@@ -14,6 +14,7 @@ const submissionSchema = new mongoose.Schema({
   annotationJson: { type: Object }, // store JSON per section
   pdfUrl: String,
   status: { type: String, enum: ["uploaded", "annotated", "reported"], default: "uploaded" },
+  priority: { type: String, enum: ["low", "normal", "high"], default: "normal" },
 }, { timestamps: true });
 
 module.exports = mongoose.model("Submission", submissionSchema);
