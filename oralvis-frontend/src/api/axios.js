@@ -1,7 +1,10 @@
 import axios from "axios";
+import { API_BASE_URL } from "./config";
 
 const API = axios.create({
-  baseURL: process.env.REACT_APP_API_URL });
+  baseURL: API_BASE_URL,
+  timeout: 15000,
+});
 
 API.interceptors.request.use((req) => {
   const token = localStorage.getItem("token");

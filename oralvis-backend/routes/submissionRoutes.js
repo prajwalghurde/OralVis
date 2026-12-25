@@ -50,17 +50,23 @@ router.post(
   ]),
   async (req, res) => {
     try {
-      console.log("isS3:", isS3, "files:", req.files ? Object.keys(req.files) : "none");
       const { name, email, note } = req.body;
 
       const upperImage = getFileUrl(req.files?.["upperImage"], req);
       const frontImage = getFileUrl(req.files?.["frontImage"], req);
       const lowerImage = getFileUrl(req.files?.["lowerImage"], req);
 
+      if (!name?.trim() || !email?.trim()) {
+        return res.status(400).json({ message: "Name and email are required" });
+      }
+      if (!upperImage || !frontImage || !lowerImage) {
+        return res.status(400).json({ message: "All three dental images are required" });
+      }
+
       const submission = await Submission.create({
         patient: req.user.id,
-        name,
-        email,
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
         note,
         upperImageUrl: upperImage,
         frontImageUrl: frontImage,
@@ -70,7 +76,7 @@ router.post(
       res.status(201).json(submission);
     } catch (error) {
       console.error("❌ Error uploading submission:", error);
-      res.status(500).json({ message: "Error uploading submission", error: error.message || error });
+      res.status(500).json({ message: "Error uploading submission" });
     }
   }
 );

@@ -38,20 +38,24 @@ router.post(
   upload.single("annotatedImage"),
   async (req, res) => {
     try {
-      console.log("Annotate called. isS3:", isS3, "file:", req.file ? (req.file.location || req.file.path) : "none");
       const { section, annotationJson } = req.body;
+      if (!["upper", "front", "lower"].includes(section)) {
+        return res.status(400).json({ message: "Invalid annotation section" });
+      }
+
+      let parsedAnnotation;
+      try {
+        parsedAnnotation = annotationJson ? JSON.parse(annotationJson) : {};
+      } catch {
+        return res.status(400).json({ message: "Invalid annotation data" });
+      }
+
       const submission = await Submission.findById(req.params.id);
       if (!submission) return res.status(404).json({ message: "Submission not found" });
 
       submission.annotationJson = submission.annotationJson || {};
-
-      // Safe parse
-      try {
-        submission.annotationJson[section] = annotationJson ? JSON.parse(annotationJson) : {};
-      } catch (err) {
-        console.error("❌ Invalid annotationJson:", annotationJson);
-        submission.annotationJson[section] = {};
-      }
+      submission.annotationJson[section] = parsedAnnotation;
+      submission.markModified("annotationJson");
 
       // Handle file -> save full URL if provided
       if (req.file) {
@@ -66,22 +70,15 @@ router.post(
         if (section === "upper") submission.upperAnnotatedUrl = imagePath;
         if (section === "front") submission.frontAnnotatedUrl = imagePath;
         if (section === "lower") submission.lowerAnnotatedUrl = imagePath;
-      } else {
-        console.warn("⚠️ No file received for section:", section);
       }
 
       submission.status = "annotated";
       await submission.save();
 
-      console.log("✅ Annotation saved for section:", section, "submission:", submission._id);
       res.json(submission);
     } catch (error) {
       console.error("❌ Annotate error:", error);
-      // Return success-ish response to avoid frontend 500 crash; still log the problem
-      return res.status(200).json({
-        message: "Annotation saved with warnings",
-        error: error.message || error,
-      });
+      return res.status(500).json({ message: "Error saving annotation" });
     }
   }
 );
@@ -94,6 +91,25 @@ router.get("/submissions", protect(["admin"]), async (req, res) => {
   } catch (error) {
     console.error("❌ Fetch submissions error:", error);
     res.status(500).json({ message: "Error fetching submissions" });
+  }
+});
+
+router.patch("/submission/:id/priority", protect(["admin"]), async (req, res) => {
+  const { priority } = req.body;
+  if (!["low", "normal", "high"].includes(priority)) {
+    return res.status(400).json({ message: "Invalid case priority" });
+  }
+
+  try {
+    const submission = await Submission.findById(req.params.id);
+    if (!submission) return res.status(404).json({ message: "Submission not found" });
+
+    submission.priority = priority;
+    await submission.save();
+    res.json({ _id: submission._id, priority: submission.priority });
+  } catch (error) {
+    console.error("❌ Update case priority error:", error);
+    res.status(500).json({ message: "Error updating case priority" });
   }
 });
 

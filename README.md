@@ -39,9 +39,16 @@ cd OralVis
   <h3>2️⃣ Backend Setup</h3>
   <pre>
 cd oralvis-backend
-npm install
+Copy-Item .env.example .env
+npm ci
 npm start
   </pre>
+  <p>
+    Before starting the backend, edit <code>oralvis-backend/.env</code> and set
+    <code>MONGO_URI</code> to your MongoDB connection string and <code>JWT_SECRET</code>
+    to a private random value. The backend cannot create accounts until MongoDB is
+    available. Keep the real <code>.env</code> file private; only the example is tracked.
+  </p>
 
   <h3>3️⃣ Frontend Setup</h3>
   <pre>
@@ -83,7 +90,7 @@ REACT_APP_API_URL=http://localhost:5000
     <h2>Quick usage notes</h2>
     <ul>
       <li>After creating or changing a backend <code>.env</code>, restart the backend server so changes take effect.</li>
-      <li>For React, environment variables must start with <code>REACT_APP_</code> and you must restart the dev server after adding them.</li>
+      <li>The frontend defaults to <code>http://localhost:5000</code> for the API. Set <code>REACT_APP_API_URL</code> when your backend is hosted elsewhere. React environment variables must start with <code>REACT_APP_</code>, and you must restart the dev server after changing them.</li>
       <li>In production, prefer using environment-specific configuration (e.g., AWS Secrets Manager, GitHub Secrets, or CI/CD environment variables) instead of committing .env files.</li>
     </ul>
 
