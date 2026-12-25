@@ -1,0 +1,74 @@
+.upload-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upload-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.78fr) minmax(0, 1.55fr);
+  align-items: start;
+  gap: 12px;
+  animation: page-enter 280ms ease-out both;
+}
+
+.upload-step-hidden {
+  display: none !important;
+}
+
+.upload-stepper {
+  max-width: 510px;
+  margin: 0 auto 2px;
+}
+
+.upload-stepper .MuiStepLabel-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.upload-next-action {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-width: 230px;
+}
+
+.upload-review-card {
+  animation: page-enter 280ms ease-out both;
+}
+
+.upload-review-detail {
+  min-height: 58px;
+  padding: 9px 12px;
+  border: 1px solid #e2ecee;
+  border-radius: 11px;
+  background: #f7fafb;
+}
+
+.upload-details-card,
+.upload-photos-card {
+  min-width: 0;
+}
+
+.upload-photos-card {
+  background:
+    radial-gradient(circle at top right, rgba(8, 126, 139, 0.045), transparent 36%),
+    #fff;
+}
+
+@media (max-width: 899px) {
+  .upload-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .upload-next-action {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-layout {
+    animation: none;
+  }
+}
