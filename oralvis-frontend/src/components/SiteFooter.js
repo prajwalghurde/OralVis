@@ -30,7 +30,14 @@ const SiteFooter = () => (
           A clearer way to share oral health cases.
         </Typography>
       </Box>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: { xs: 1, sm: 2 },
+        }}
+      >
         <MuiLink
           component={Link}
           to="/"

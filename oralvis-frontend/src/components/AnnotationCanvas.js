@@ -404,38 +404,59 @@ const AnnotationCanvas = ({ imageUrl, initialAnnotations, onSave }) => {
         </Button>
       </Stack>
 
-      <Stack direction="row" alignItems="center" spacing={0.75} sx={{ mb: 1 }}>
-        <Button
-          size="small"
-          aria-label="Zoom out"
-          startIcon={<ZoomOutRoundedIcon />}
-          disabled={controlsDisabled || zoom <= 1}
-          onClick={() => changeZoom(-0.25)}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        alignItems={{ xs: "stretch", sm: "center" }}
+        spacing={0.75}
+        sx={{ mb: 1 }}
+      >
+        <Stack
+          direction="row"
+          alignItems="center"
+          spacing={0.75}
+          useFlexGap
+          flexWrap="wrap"
         >
-          Zoom out
-        </Button>
-        <Typography variant="caption" color="text.secondary" aria-live="polite">
-          {Math.round(zoom * 100)}%
-        </Typography>
-        <Button
-          size="small"
-          aria-label="Zoom in"
-          startIcon={<ZoomInRoundedIcon />}
-          disabled={controlsDisabled || zoom >= 3}
-          onClick={() => changeZoom(0.25)}
-        >
-          Zoom in
-        </Button>
-        <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
-        <Typography variant="caption" color={saved ? "success.main" : "text.secondary"} aria-live="polite">
-          {saving ? "Saving…" : saved ? "Saved" : "Changes not saved"}
-        </Typography>
-        <Box sx={{ flex: 1 }} />
+          <Button
+            size="small"
+            aria-label="Zoom out"
+            startIcon={<ZoomOutRoundedIcon />}
+            disabled={controlsDisabled || zoom <= 1}
+            onClick={() => changeZoom(-0.25)}
+          >
+            Zoom out
+          </Button>
+          <Typography variant="caption" color="text.secondary" aria-live="polite">
+            {Math.round(zoom * 100)}%
+          </Typography>
+          <Button
+            size="small"
+            aria-label="Zoom in"
+            startIcon={<ZoomInRoundedIcon />}
+            disabled={controlsDisabled || zoom >= 3}
+            onClick={() => changeZoom(0.25)}
+          >
+            Zoom in
+          </Button>
+          <Divider
+            orientation="vertical"
+            flexItem
+            sx={{ mx: 0.5, display: { xs: "none", sm: "block" } }}
+          />
+          <Typography
+            variant="caption"
+            color={saved ? "success.main" : "text.secondary"}
+            aria-live="polite"
+          >
+            {saving ? "Saving…" : saved ? "Saved" : "Changes not saved"}
+          </Typography>
+        </Stack>
         <Button
           size="small"
           variant="contained"
           disabled={controlsDisabled}
           onClick={handleSave}
+          sx={{ ml: { sm: "auto" }, width: { xs: "100%", sm: "auto" } }}
         >
           {saving ? "Saving…" : "Save annotation"}
         </Button>
