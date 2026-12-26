@@ -21,7 +21,11 @@ const PageHeader = ({ eyebrow, title, description, actions, icon }) => (
             {eyebrow}
           </Typography>
         )}
-        <Typography variant="h4" component="h1" sx={{ mt: eyebrow ? 0.25 : 0 }}>
+        <Typography
+          variant="h4"
+          component="h1"
+          sx={{ mt: eyebrow ? 0.25 : 0, overflowWrap: "anywhere" }}
+        >
           {title}
         </Typography>
         {description && (

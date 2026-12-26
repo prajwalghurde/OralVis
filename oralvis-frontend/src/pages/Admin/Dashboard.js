@@ -290,7 +290,7 @@ const Dashboard = () => {
                   InputLabelProps={{ shrink: true }}
                 />
               </Grid>
-              <Grid size={{ xs: 8, sm: 4, md: 1.8 }}>
+              <Grid size={{ xs: 12, sm: 4, md: 1.8 }}>
                 <TextField
                   fullWidth
                   select
@@ -303,7 +303,7 @@ const Dashboard = () => {
                   <MenuItem value="oldest">Oldest first</MenuItem>
                 </TextField>
               </Grid>
-              <Grid size={{ xs: 4, md: 12 }}>
+              <Grid size={{ xs: 12, md: 12 }}>
                 <Typography
                   variant="caption"
                   color="text.secondary"
@@ -424,7 +424,7 @@ const Dashboard = () => {
                           : "date unavailable"}
                       </Typography>
                     </Grid>
-                    <Grid size={{ xs: 7, sm: 4, md: 1.75 }}>
+                    <Grid size={{ xs: 12, sm: 4, md: 1.75 }}>
                       <TextField
                         fullWidth
                         select
@@ -441,7 +441,7 @@ const Dashboard = () => {
                         <MenuItem value="low">Low</MenuItem>
                       </TextField>
                     </Grid>
-                    <Grid size={{ xs: 5, sm: 8, md: 1.5 }}>
+                    <Grid size={{ xs: 12, sm: 8, md: 1.5 }}>
                       <Button
                         component={Link}
                         to={`/admin/review/${submission._id}`}

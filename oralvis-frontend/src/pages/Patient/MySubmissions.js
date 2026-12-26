@@ -207,7 +207,7 @@ const MySubmissions = () => {
 
                 <Grid container spacing={1.25}>
                   {imageSections.map(({ label, key }) => (
-                    <Grid key={key} size={{ xs: 12, sm: 4 }}>
+                    <Grid key={key} size={{ xs: 4, sm: 4 }}>
                       <Box
                         sx={{
                           aspectRatio: "4 / 3",
